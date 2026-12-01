@@ -1,0 +1,286 @@
+name: Monthly GitHub Repo Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs at 09:00 UTC on the 1st of every month
+    - cron: "0 9 1 * *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run read-only repository audit and open checklist issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const profileRepo = context.repo.repo;
+            const now = new Date();
+            const sixMonthsAgo = new Date(now);
+            sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+
+            const testPattern = /^(test|demo|sandbox)|-copy$/i;
+            const learningPattern = /(learn|tutorial|course|bootcamp|practice|exercise|homework|assignment|hello[-_]?world|starter|udemy|coursera|odin|fcc)/i;
+
+            // 1. Fetch all public repos owned by the user
+            const allRepos = await github.paginate(github.rest.repos.listForUser, {
+              username: owner,
+              type: "owner",
+              per_page: 100,
+            });
+            const publicRepos = allRepos.filter((r) => !r.private);
+
+            // 2. Fetch currently pinned repositories (max 6)
+            let pinnedNames = new Set();
+            try {
+              const pinRes = await github.graphql(
+                `query($login: String!) {
+                  user(login: $login) {
+                    pinnedItems(first: 6, types: REPOSITORY) {
+                      nodes {
+                        ... on Repository { name }
+                      }
+                    }
+                  }
+                }`,
+                { login: owner }
+              );
+              for (const node of pinRes?.user?.pinnedItems?.nodes || []) {
+                if (node?.name) pinnedNames.add(node.name);
+              }
+            } catch (err) {
+              core.warning(`Could not query pinned items: ${err.message}`);
+            }
+
+            // Helper: fetch and inspect README
+            async function inspectReadme(repoName) {
+              try {
+                const res = await github.rest.repos.getReadme({
+                  owner,
+                  repo: repoName,
+                });
+                const text = Buffer.from(res.data.content || "", "base64").toString("utf8");
+                const trimmed = text.trim();
+                const nonEmptyLines = trimmed
+                  .split(/\r?\n/)
+                  .map((l) => l.trim())
+                  .filter(Boolean);
+                const headingCount = nonEmptyLines.filter((l) => /^#{1,6}\s+/.test(l)).length;
+                // "Complete" heuristic: >= 200 chars and either >= 2 sections or >= 5 non-empty lines
+                const isComplete =
+                  trimmed.length >= 200 && (headingCount >= 2 || nonEmptyLines.length >= 5);
+                return { exists: true, isComplete, length: trimmed.length, content: text };
+              } catch (err) {
+                if (err.status === 404) {
+                  return { exists: false, isComplete: false, length: 0, content: "" };
+                }
+                core.warning(`README check failed for ${repoName}: ${err.message}`);
+                return { exists: false, isComplete: false, length: 0, content: "" };
+              }
+            }
+
+            // Helper: check if a fork has zero commits by the owner ahead of upstream
+            async function isUncustomizedFork(repo) {
+              if (!repo.fork) return false;
+              try {
+                const full = await github.rest.repos.get({ owner, repo: repo.name });
+                const parent = full.data.parent;
+                if (parent) {
+                  const base = `${parent.owner.login}:${parent.default_branch}`;
+                  const head = `${owner}:${repo.default_branch}`;
+                  const cmp = await github.rest.repos.compareCommitsWithBasehead({
+                    owner,
+                    repo: repo.name,
+                    basehead: `${base}...${head}`,
+                  });
+                  return cmp.data.ahead_by === 0;
+                }
+              } catch (err) {
+                core.warning(`Fork compare failed for ${repo.name}: ${err.message}`);
+              }
+
+              // Fallback: check if owner has any commits in the repo
+              try {
+                const commits = await github.rest.repos.listCommits({
+                  owner,
+                  repo: repo.name,
+                  author: owner,
+                  per_page: 1,
+                });
+                return commits.data.length === 0;
+              } catch (err) {
+                return false;
+              }
+            }
+
+            const archiveCandidates = [];
+            const missingMetadata = [];
+            const pinCandidates = [];
+            const alwaysPinNames = new Set(["followthrough", "pondsense"]);
+            const seenAlwaysPin = new Set();
+
+            for (const repo of publicRepos) {
+              const isProfileRepo = repo.name.toLowerCase() === profileRepo.toLowerCase();
+              const isAlwaysPin = alwaysPinNames.has(repo.name.toLowerCase());
+              if (isAlwaysPin) seenAlwaysPin.add(repo.name.toLowerCase());
+
+              const readme = await inspectReadme(repo.name);
+              const hasDescription = Boolean(repo.description && repo.description.trim().length > 0);
+              const pushedDate = repo.pushed_at ? new Date(repo.pushed_at) : null;
+              const isInactive = pushedDate ? pushedDate < sixMonthsAgo : true;
+              const matchesTestName = testPattern.test(repo.name);
+              const uncustomizedFork = await isUncustomizedFork(repo);
+
+              // Section 2: Missing description or README (skip already-archived repos)
+              if (!repo.archived && (!hasDescription || !readme.exists)) {
+                const missing = [];
+                if (!hasDescription) missing.push("description");
+                if (!readme.exists) missing.push("README");
+                missingMetadata.push({
+                  name: repo.name,
+                  url: repo.html_url,
+                  missing: missing.join(" & "),
+                });
+              }
+
+              // Section 1: Archive / Make Private candidates
+              if (!repo.archived && !isProfileRepo && !isAlwaysPin) {
+                const reasons = [];
+                if (isInactive) {
+                  const dateStr = pushedDate ? pushedDate.toISOString().slice(0, 10) : "unknown";
+                  reasons.push(`inactive (last push: ${dateStr})`);
+                }
+                if (matchesTestName) reasons.push("matches test/demo/sandbox/copy name pattern");
+                if (uncustomizedFork) reasons.push("uncustomized fork (0 commits of your own)");
+
+                if (reasons.length > 0) {
+                  const looksLikeBeginner =
+                    matchesTestName ||
+                    learningPattern.test(repo.name) ||
+                    learningPattern.test(repo.description || "") ||
+                    (!readme.exists && !hasDescription && repo.stargazers_count === 0);
+
+                  const recommendedAction = looksLikeBeginner ? "make private" : "archive";
+                  archiveCandidates.push({
+                    name: repo.name,
+                    url: repo.html_url,
+                    recommendedAction,
+                    reasons: reasons.join("; "),
+                  });
+                }
+              }
+
+              // Section 3: Pin candidates
+              if (!repo.archived && !isProfileRepo) {
+                if (isAlwaysPin) {
+                  pinCandidates.push({
+                    name: repo.name,
+                    url: repo.html_url,
+                    alreadyPinned: pinnedNames.has(repo.name),
+                    reason: "Required pin (FollowThrough / PondSense)",
+                    notes: !hasDescription || !readme.isComplete
+                      ? `Needs polish: ${!hasDescription ? "missing description" : ""}${!hasDescription && !readme.isComplete ? ", " : ""}${!readme.isComplete ? "incomplete/missing README" : ""}`
+                      : "Complete README + description",
+                  });
+                } else if (!repo.fork && hasDescription && readme.isComplete && !matchesTestName) {
+                  pinCandidates.push({
+                    name: repo.name,
+                    url: repo.html_url,
+                    alreadyPinned: pinnedNames.has(repo.name),
+                    reason: "Complete README + description",
+                    notes: `Stars: ${repo.stargazers_count}, Last push: ${pushedDate ? pushedDate.toISOString().slice(0, 10) : "unknown"}`,
+                  });
+                }
+              }
+            }
+
+            // Section 4: Profile README certificates check
+            const profileReadme = await inspectReadme(profileRepo);
+            const hasCertificatesSection =
+              profileReadme.exists &&
+              /^#{1,6}\s+.*(certificat|credential|achiev|badge|award)/im.test(profileReadme.content);
+
+            // Build Markdown checklist report
+            const today = now.toISOString().slice(0, 10);
+            const lines = [];
+            lines.push(`# GitHub Public Repository Audit — ${today}`);
+            lines.push("");
+            lines.push(
+              `Audited **${publicRepos.length}** public repositories for \`${owner}\`. **No repositories were modified or deleted.** Check items below to record your decisions before applying any changes.`
+            );
+            lines.push("");
+
+            lines.push("## 1. Archive / Make Private Candidates");
+            if (archiveCandidates.length === 0) {
+              lines.push("- [x] No inactive, test/duplicate, or uncustomized fork candidates found.");
+            } else {
+              for (const item of archiveCandidates) {
+                lines.push(
+                  `- [ ] **${item.recommendedAction.toUpperCase()}** — [${item.name}](${item.url}) — _${item.reasons}_`
+                );
+              }
+            }
+            lines.push("");
+
+            lines.push("## 2. Repos Missing Descriptions or READMEs");
+            if (missingMetadata.length === 0) {
+              lines.push("- [x] All active public repositories have both a description and a README.");
+            } else {
+              for (const item of missingMetadata) {
+                lines.push(`- [ ] [${item.name}](${item.url}) — missing **${item.missing}**`);
+              }
+            }
+            lines.push("");
+
+            lines.push("## 3. Pin Candidates (GitHub allows up to 6)");
+            for (const reqName of ["FollowThrough", "PondSense"]) {
+              if (!seenAlwaysPin.has(reqName.toLowerCase())) {
+                lines.push(
+                  `- [ ] **${reqName}** — _Not found among public repos (may be private, renamed, or missing)_`
+                );
+              }
+            }
+            if (pinCandidates.length === 0) {
+              lines.push("- [ ] No pin candidates detected.");
+            } else {
+              for (const item of pinCandidates) {
+                const pinTag = item.alreadyPinned ? "Currently pinned" : "Not pinned yet";
+                lines.push(
+                  `- [ ] [${item.name}](${item.url}) (${pinTag}) — ${item.reason} (${item.notes})`
+                );
+              }
+            }
+            lines.push("");
+
+            lines.push("## 4. Profile README Certificates Check");
+            if (!profileReadme.exists) {
+              lines.push(
+                `- [ ] **Flagged:** \`${owner}/${profileRepo}\` does not have a \`README.md\` yet. Create one and add a Certificates section.`
+              );
+            } else if (!hasCertificatesSection) {
+              lines.push(
+                `- [ ] **Flagged:** \`${owner}/${profileRepo}/README.md\` is missing a **Certificates / Achievements** section. Add your certificates once ready.`
+              );
+            } else {
+              lines.push(
+                `- [x] \`${owner}/${profileRepo}/README.md\` already includes a Certificates / Achievements section (review if new items should be added).`
+              );
+            }
+            lines.push("");
+            lines.push("---");
+            lines.push("_Generated in report-only mode by `.github/workflows/repo-audit.yml`._");
+
+            const body = lines.join("\n");
+            const issue = await github.rest.issues.create({
+              owner,
+              repo: profileRepo,
+              title: `GitHub Repo Audit Report (${today})`,
+              body,
+            });
+
+            core.info(`Created audit report issue: ${issue.data.html_url}`);
