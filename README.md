@@ -3,23 +3,23 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=21&duration=3000&pause=1600&color=2F81F7&center=true&vCenter=true&width=760&height=55&lines=Building+useful+web+applications;Python+%2B+JavaScript+%2B+FastAPI;Learning+web+security+through+authorised+labs;Build.+Document.+Test.+Improve." alt="Typing animation: building useful web applications" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=21&duration=3000&pause=1600&color=2F81F7&center=true&vCenter=true&width=760&height=55&lines=First-Year+B.Tech+CSE+Student;Python+%2B+C+%2B+FastAPI+%2B+Next.js;Building+Hardware+%26+AI+Prototypes;Build.+Document.+Test.+Improve." alt="Typing animation: First-Year B.Tech CSE Student building with Python, C, FastAPI, and Next.js" />
 </p>
 
 <p align="center">
-  🎓 Computer Science student · 📍 Karnataka, India<br />
-  🌱 Building accessible learning tools · 🔐 Learning security-minded engineering
+  🎓 First-Year B.Tech CSE Student · 📍 Karnataka, India<br />
+  ⚡ Building full-stack apps, AI hackathon prototypes, and open-source hardware tools · 🔐 Learning security-minded engineering
 </p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/lutfan-mohammed-asif-692676414">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn profile" />
   </a>
-  <a href="https://github.com/luthfan-tech/Adaptlearn">
-    <img src="https://img.shields.io/badge/Featured_Project-181717?style=for-the-badge&logo=github&logoColor=white" alt="AdaptLearn source code" />
+  <a href="https://github.com/luthfan-tech/PondSense">
+    <img src="https://img.shields.io/badge/Latest_Project_PondSense-238636?style=for-the-badge&logo=github&logoColor=white" alt="PondSense repository" />
   </a>
-  <a href="https://adaptlearn-1mcc.onrender.com">
-    <img src="https://img.shields.io/badge/Live_Demo-238636?style=for-the-badge&logoColor=white" alt="Try AdaptLearn" />
+  <a href="https://github.com/luthfan-tech/hackathon-logs">
+    <img src="https://img.shields.io/badge/Hackathon_Logs-181717?style=for-the-badge&logo=github&logoColor=white" alt="Hackathon logs" />
   </a>
   <a href="https://x.com/Luthfan_4">
     <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X profile" />
@@ -28,31 +28,16 @@
 
 ---
 
-## 🌱 Featured Project: AdaptLearn
+## 🚀 Featured Projects & Builds
 
-> **Different needs. More ways to learn.**
-
-An adaptive-learning web prototype exploring different ways to present educational content to students with disabilities.
-
-Built for **HI-03: Adaptive Learning for Students with Disabilities**.
-
-| | Capability | Implementation |
-|---|---|---|
-| 🎯 | Format adaptation | Epsilon-greedy selection across presentation formats |
-| 🧠 | Mastery estimation | Bayesian Knowledge Tracing |
-| 🔊 | Reading support | Text-to-speech and synchronised highlighting |
-| 🎙️ | Alternative input | Dictation where browser support is available |
-| 📖 | Vocabulary support | Pop-up dictionary |
-| 🐣 | Motivation | Digital pet and celebration effects |
-| 💾 | Completion tracking | Browser `localStorage` |
-
-**What I explored:** connecting a JavaScript frontend to FastAPI, integrating browser speech features, implementing adaptive-learning logic, and deploying a working prototype.
-
-**Stack:** Python · FastAPI · HTML · CSS · JavaScript · Web Speech API
-
-[🌐 Try the app](https://adaptlearn-1mcc.onrender.com) · [💻 Explore the code](https://github.com/luthfan-tech/Adaptlearn)
-
-> ⚠️ Hackathon prototype: curated lessons, limited persistence, and no clinical validation. It does not diagnose disabilities or claim proven learning outcomes.
+| Project | What It Is | Stack | Links |
+|---|---|---|---|
+| **PondSense** | Open-source, solar-powered floating water quality buoy prototype for smallholder aquaculture farmers | Python, Flask, ESP32/LoRa, SQLite, HTML/CSS/JS | [Repository](https://github.com/luthfan-tech/PondSense) |
+| **FollowThrough** | Human-in-the-loop meeting-to-execution agent with Conflict Radar and approval gates *(Agentic AI Hackathon '26)* | Next.js 14, React, TypeScript, Tailwind CSS, Gemini API | [Repository](https://github.com/luthfan-tech/FollowThrough) |
+| **HACKPIXEL** | Hackathon project idea scoping, 5-dimension rubric scoring, and duplicate checker *({ HACKDAY } Gemini Grind)* | FastAPI, React 19, Vite, Three.js, Tailwind CSS, Gemini | [Repository](https://github.com/luthfan-tech/hackpixel) |
+| **AdaptLearn** | Adaptive reading & learning web prototype with BKT mastery tracking and epsilon-greedy format selection | Python, FastAPI, Vanilla JS, Web Speech API | [Repository](https://github.com/luthfan-tech/Adaptlearn) · [Live](https://adaptlearn-1mcc.onrender.com) |
+| **3D Spatial Portfolio** | Interactive 3D voxel & retro CRT developer portfolio with 2D WebGL fallbacks *(One Who Codes 2026)* | Next.js 14, Three.js, React Three Fiber, GSAP, Zustand | [Repository](https://github.com/luthfan-tech/lutfan-portfolio) · [Live](https://lutfan-portfolio.vercel.app) |
+| **Hackathon Logs** | Logbook of hackathon builds, stacks, and certificates | Markdown | [Repository](https://github.com/luthfan-tech/hackathon-logs) |
 
 ---
 
@@ -60,16 +45,17 @@ Built for **HI-03: Adaptive Learning for Students with Disabilities**.
 
 I learn by **building, documenting, testing, and improving**.
 
-My foundations started with Python programs, frontend exercises, data-analysis notebooks, and authorised security labs. Now I'm connecting those skills through web applications.
+My foundations started with structured C and Python problem sets, frontend exercises, data-analysis notebooks, and authorised security labs. Now I'm applying those fundamentals across full-stack web apps, AI workflows, and hardware-connected prototypes.
 
-🎯 **Goal:** become a full-stack developer who builds secure, useful applications and understands the decisions behind them.
+🎯 **Goal:** grow into an engineer who builds reliable, practical software and understands every layer behind it.
 
 ```python
 developer = {
     "name": "Lutfan Mohammed Asif",
+    "status": "First-Year B.Tech CSE Student",
     "location": "Karnataka, India",
-    "working_with": ["Python", "JavaScript", "FastAPI"],
-    "exploring": ["React", "Databases", "Backend engineering"],
+    "working_with": ["Python", "C", "JavaScript", "TypeScript", "FastAPI", "Next.js"],
+    "exploring": ["IoT / Embedded Systems", "3D Web (Three.js)", "Application Security"],
     "approach": ["Build", "Document", "Test", "Improve"],
 }
 ```
@@ -78,38 +64,34 @@ developer = {
 
 ## 🧰 Tech Stack
 
-### 🛠️ Used in Projects and Practice
+### 🛠️ Languages, Frameworks & Tools
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,fastapi,js,html,css,git,github,linux&theme=dark&perline=8" alt="Used technologies: Python, FastAPI, JavaScript, HTML, CSS, Git, GitHub, Linux" />
+  <img src="https://skillicons.dev/icons?i=python,c,ts,js,fastapi,nextjs,react,tailwind&theme=dark&perline=8" alt="Python, C, TypeScript, JavaScript, FastAPI, Next.js, React, Tailwind CSS" />
 </p>
 
-### 📊 Data and ML Foundations
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,threejs,vite,git,github,linux,vscode&theme=dark&perline=8" alt="HTML5, CSS3, Three.js, Vite, Git, GitHub, Linux, VS Code" />
+</p>
+
+### 📊 Data & ML Foundations
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=numpy,pandas,pytorch&theme=dark&perline=8" alt="Data and ML foundations: NumPy, Pandas, PyTorch" />
 </p>
 
-Explored through array exercises, sales-data analysis, visualisations, and an introductory linear-regression task. 📈
-
-### 🚧 Currently Learning
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=react,nodejs,express,postgres,sql&theme=dark&perline=8" alt="Currently learning: React, Node.js, Express, PostgreSQL, SQL" />
-</p>
+Practised through array exercises, Pandas sales analysis, Matplotlib charts, and an introductory linear-regression training loop ([python-libs](https://github.com/luthfan-tech/python-libs)). 📈
 
 ---
 
-## 📚 Learning Through Practice
+## 📚 Practice & Foundations
 
-| Area | Work so far |
-|---|---|
-| 🐍 Python | 100 practice programs covering logic, recursion, searching, sorting, files, exceptions, OOP, decorators, generators, regex, and JSON |
-| 🌐 Web development | Responsive layouts, JavaScript projects, and a FastAPI-backed learning app |
-| 🗣️ Browser APIs | Speech synthesis, speech recognition, and local progress storage |
-| 🧩 Adaptive learning | Bayesian Knowledge Tracing and epsilon-greedy format selection |
-| 📊 Data analysis | NumPy exercises, Pandas analysis, and Matplotlib visualisations |
-| 🔐 Security | Authorised labs, network inspection, evidence collection, and report writing |
+| Area | Work so far | Repository |
+|---|---|---|
+| 🐍 Python | 96 / 100 progressive programs (basics, recursion, search/sort, files, OOP, decorators, regex, JSON) | [100-python-programs](https://github.com/luthfan-tech/100-python-programs) |
+| ⚙️ C Programming | 88 / 100 progressive programs (basics, patterns, pointers, recursion, 1D/2D arrays, string algorithms) | [100-c-programs](https://github.com/luthfan-tech/100-c-programs) |
+| 🌐 Full-Stack Sprint | 30-day HTML/CSS/JS, DOM, async APIs, React, Node.js, and Express notes | [30-day-fullstack-challenge](https://github.com/luthfan-tech/30-day-fullstack-challenge) |
+| 🔐 CS & Security Logs | Fundamentals, networking concepts, and authorised lab logs | [cs-journey-logs](https://github.com/luthfan-tech/cs-journey-logs) |
 
 <details>
 <summary>🛡️ <b>Explore my security-learning focus</b></summary>
@@ -147,13 +129,11 @@ Tools explored in authorised labs include Burp Suite, Nmap, Wireshark, and Metas
 
 ## 🧭 What Comes Next
 
-- [ ] 🟨 Strengthen JavaScript through practical problem-solving
-- [ ] ⚛️ Build React interfaces through projects
-- [ ] 👤 Add persistent learner profiles and progress to AdaptLearn
-- [ ] 🧪 Improve validation, error handling, and browser compatibility
-- [ ] ✅ Add backend tests
-- [ ] ♿ Test accessibility with users and assistive technologies
-- [ ] 📘 Document architecture, setup, and limitations clearly
+- [ ] Finish the remaining programs in `100-c-programs` (`089–100`) and `100-python-programs` (`97–100`)
+- [ ] Move **PondSense** from CAD & offline simulation into physical fabrication and pond field testing
+- [ ] Merge pending cleanup PRs and keep repository documentation aligned with actual code
+- [ ] Expand automated test coverage across backend & full-stack projects
+- [ ] Continue deepening systems programming, data structures, and security fundamentals
 
 ---
 
