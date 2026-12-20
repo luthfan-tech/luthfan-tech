@@ -89,7 +89,7 @@ Practised through array exercises, Pandas sales analysis, Matplotlib charts, and
 | Area | Work so far | Repository |
 |---|---|---|
 | 🐍 Python | 96 / 100 progressive programs (basics, recursion, search/sort, files, OOP, decorators, regex, JSON) | [100-python-programs](https://github.com/luthfan-tech/100-python-programs) |
-| ⚙️ C Programming | 88 / 100 progressive programs (basics, patterns, pointers, recursion, 1D/2D arrays, string algorithms) | [100-c-programs](https://github.com/luthfan-tech/100-c-programs) |
+| ⚙️ C Programming | 93 / 100 progressive programs (basics, patterns, pointers, recursion, 1D/2D arrays, strings, ciphers, file I/O) | [100-c-programs](https://github.com/luthfan-tech/100-c-programs) |
 | 🌐 Full-Stack Sprint | 30-day HTML/CSS/JS, DOM, async APIs, React, Node.js, and Express notes | [30-day-fullstack-challenge](https://github.com/luthfan-tech/30-day-fullstack-challenge) |
 | 🔐 CS & Security Logs | Fundamentals, networking concepts, and authorised lab logs | [cs-journey-logs](https://github.com/luthfan-tech/cs-journey-logs) |
 
@@ -129,7 +129,7 @@ Tools explored in authorised labs include Burp Suite, Nmap, Wireshark, and Metas
 
 ## 🧭 What Comes Next
 
-- [ ] Finish the remaining programs in `100-c-programs` (`089–100`) and `100-python-programs` (`97–100`)
+- [ ] Finish the remaining programs in `100-c-programs` (`094–100`) and `100-python-programs` (`97–100`)
 - [ ] Move **PondSense** from CAD & offline simulation into physical fabrication and pond field testing
 - [ ] Merge pending cleanup PRs and keep repository documentation aligned with actual code
 - [ ] Expand automated test coverage across backend & full-stack projects
